@@ -3,26 +3,26 @@
 #include <string.h>
 #include "store.h"
 
-/* ¤º³¡»²§U¨ç¦¡«e¸m«Å§i */
+/* å…§éƒ¨è¼”åŠ©å‡½å¼å‰ç½®å®£å‘Š */
 Product* find_or_create_product(const char *pid, const char *name);
 void add_batch_to_product(Product *prod, int qty, int cost);
 
-/* ¦bÀÉ®×¤W¤è¡B­ì¥»ªº¥ş°ìÅÜ¼Æ©³¤U¹êÅé¤Æ */
+/* åœ¨æª”æ¡ˆä¸Šæ–¹ã€åŸæœ¬çš„å…¨åŸŸè®Šæ•¸åº•ä¸‹å¯¦é«”åŒ– */
 int has_promo = 0;
 char promo_A[16] = "";
 int promo_N = 0;
 char promo_B[16] = "";
 int promo_P = 100;
-/* ¦bÀÉ®×¤W¤è¹êÅé¤Æ¥ş°ìÅÜ¼Æ */
+/* åœ¨æª”æ¡ˆä¸Šæ–¹å¯¦é«”åŒ–å…¨åŸŸè®Šæ•¸ */
 Cart open_carts[10];
-/* ¹êÅé¤Æ°]°ÈÅÜ¼Æ */
+/* å¯¦é«”åŒ–è²¡å‹™è®Šæ•¸ */
 int total_revenue = 0;
 int total_cogs = 0;
 int total_gift_cost = 0;
 
-/* ¹êÅé¤Æ¥ş°ìÅÜ¼Æ */
+/* å¯¦é«”åŒ–å…¨åŸŸè®Šæ•¸ */
 Product *product_list_head = NULL;
-int next_batch_id = 1; /* ­è¶}©l¨t²Î¹w³]¬° 1[cite: 2] */
+int next_batch_id = 1; /* å‰›é–‹å§‹ç³»çµ±é è¨­ç‚º 1 */
 
 void init_system() {
     product_list_head = NULL;
@@ -36,11 +36,11 @@ void init_system() {
     total_cogs = 0;
     total_gift_cost = 0;
 }
-/* ½Ğ½T«O store.c ¤W¤è¦³ #include <string.h> */
+/* è«‹ç¢ºä¿ store.c ä¸Šæ–¹æœ‰ #include <string.h> */
 
-/* ³B²z CART «ü¥O¡G«Ø¥ßªÅÁÊª«¨® */
+/* è™•ç† CART æŒ‡ä»¤ï¼šå»ºç«‹ç©ºè³¼ç‰©è»Š */
 void handle_cart(const char *cid) {
-    /* 1. ¥ıÀË¬d¬O§_¤w¦³¦P¦Wªº¶}±Ò¤¤ÁÊª«¨® */
+    /* 1. å…ˆæª¢æŸ¥æ˜¯å¦å·²æœ‰åŒåçš„é–‹å•Ÿä¸­è³¼ç‰©è»Š */
     for (int i = 0; i < 10; i++) {
         if (open_carts[i].in_use == 1 && strcmp(open_carts[i].cid, cid) == 0) {
             printf("ERR DUP_CART\n");
@@ -48,7 +48,7 @@ void handle_cart(const char *cid) {
         }
     }
 
-    /* 2. ¦A´M§äªÅ¦ì«Ø¥ßÁÊª«¨® */
+    /* 2. å†å°‹æ‰¾ç©ºä½å»ºç«‹è³¼ç‰©è»Š */
     for (int i = 0; i < 10; i++) {
         if (open_carts[i].in_use == 0) {
             open_carts[i].in_use = 1;
@@ -59,11 +59,11 @@ void handle_cart(const char *cid) {
         }
     }
 
-    /* 3. 10 ­Ó¦ì¸m¥şº¡ */
+    /* 3. 10 å€‹ä½ç½®å…¨æ»¿ */
     printf("ERR TOO_MANY_CARTS\n");
 }
 void handle_add(const char *cid, const char *pid, int qty) {
-    /* 1. ¥ıÀË¬dÁÊª«¨®¬O§_¦s¦b */
+    /* 1. å…ˆæª¢æŸ¥è³¼ç‰©è»Šæ˜¯å¦å­˜åœ¨ */
     Cart *target_cart = NULL;
     for (int i = 0; i < 10; i++) {
         if (open_carts[i].in_use == 1 && strcmp(open_carts[i].cid, cid) == 0) {
@@ -76,7 +76,7 @@ void handle_add(const char *cid, const char *pid, int qty) {
         return;
     }
 
-    /* 2. ¦AÀË¬d°Ó«~¬O§_¦s¦b */
+    /* 2. å†æª¢æŸ¥å•†å“æ˜¯å¦å­˜åœ¨ */
     Product *curr_prod = product_list_head;
     int found_prod = 0;
     while (curr_prod != NULL) {
@@ -91,7 +91,7 @@ void handle_add(const char *cid, const char *pid, int qty) {
         return;
     }
 
-    /* 3. ¥[¤JÁÊª«¨® (­Y°Ó«~¤w¦s¦b«h²Ö¥[¡A§_«h·s¼W¸`ÂI) */
+    /* 3. åŠ å…¥è³¼ç‰©è»Š (è‹¥å•†å“å·²å­˜åœ¨å‰‡ç´¯åŠ ï¼Œå¦å‰‡æ–°å¢ç¯€é») */
     CartItem *curr_item = target_cart->item_head;
     CartItem *prev_item = NULL;
     while (curr_item != NULL) {
@@ -104,7 +104,7 @@ void handle_add(const char *cid, const char *pid, int qty) {
         curr_item = curr_item->next;
     }
 
-    /* ­YÁÊª«¨®¤ºÁÙ¨S¦³³o­Ó°Ó«~¡A«h·s¼W¤@­Ó CartItem ¸`ÂI¦ê¦b§Àºİ */
+    /* è‹¥è³¼ç‰©è»Šå…§é‚„æ²’æœ‰é€™å€‹å•†å“ï¼Œå‰‡æ–°å¢ä¸€å€‹ CartItem ç¯€é»ä¸²åœ¨å°¾ç«¯ */
     CartItem *new_item = (CartItem *)malloc(sizeof(CartItem));
     strcpy(new_item->pid, pid);
     new_item->qty = qty;
@@ -119,39 +119,39 @@ void handle_add(const char *cid, const char *pid, int qty) {
     printf("OK ADD %s %s %d\n", cid, pid, qty);
 }
 
-/* ¤º³¡»²§U¨ç¦¡¡G±N§å¦¸¥[¤J¸Ó²£«~ªº§Àºİ (FIFO) */
+/* å…§éƒ¨è¼”åŠ©å‡½å¼ï¼šå°‡æ‰¹æ¬¡åŠ å…¥è©²ç”¢å“çš„å°¾ç«¯ (FIFO) */
 void add_batch_to_product(Product *prod, int qty, int cost) {
     Batch *new_batch = (Batch *)malloc(sizeof(Batch));
-    new_batch->batch_id = next_batch_id++; /* ¥ş°ì ID »¼¼W[cite: 2] */
+    new_batch->batch_id = next_batch_id++; /* å…¨åŸŸ ID éå¢ */
     new_batch->qty = qty;
     new_batch->unit_cost = cost;
     new_batch->next = NULL;
 
     if (prod->batch_tail == NULL) {
-        prod->batch_head = new_batch; /* ²Ä¤@­Ó§å¦¸ */
+        prod->batch_head = new_batch; /* ç¬¬ä¸€å€‹æ‰¹æ¬¡ */
     } else {
-        prod->batch_tail->next = new_batch; /* ±µ¦b³Ì«á­± */
+        prod->batch_tail->next = new_batch; /* æ¥åœ¨æœ€å¾Œé¢ */
     }
     prod->batch_tail = new_batch;
 }
 
-/* ¤º³¡»²§U¨ç¦¡¡G´M§ä²£«~¡A­YµL«h·Ó ASCII ¶¶§Ç·s¼W¤@­Ó */
+/* å…§éƒ¨è¼”åŠ©å‡½å¼ï¼šå°‹æ‰¾ç”¢å“ï¼Œè‹¥ç„¡å‰‡ç…§ ASCII é †åºæ–°å¢ä¸€å€‹ */
 Product* find_or_create_product(const char *pid, const char *name) {
     Product *curr = product_list_head;
     Product *prev = NULL;
 
-    /* ID »İ¥H ASCII ¶¶§Ç¤ñ¸û»P±Æ¦C */
+    /* ID éœ€ä»¥ ASCII é †åºæ¯”è¼ƒèˆ‡æ’åˆ— */
     while (curr != NULL && strcmp(curr->id, pid) < 0) {
         prev = curr;
         curr = curr->next;
     }
 
-    /* §ä¨ì¤Fª½±µ¦^¶Ç */
+    /* æ‰¾åˆ°äº†ç›´æ¥å›å‚³ */
     if (curr != NULL && strcmp(curr->id, pid) == 0) {
         return curr;
     }
 
-    /* §ä¤£¨ì¡A«Ø¥ß·s²£«~ (´¡¤J¦b prev »P curr ¤§¶¡) */
+    /* æ‰¾ä¸åˆ°ï¼Œå»ºç«‹æ–°ç”¢å“ (æ’å…¥åœ¨ prev èˆ‡ curr ä¹‹é–“) */
     Product *new_prod = (Product *)malloc(sizeof(Product));
     strcpy(new_prod->id, pid);
     strcpy(new_prod->name, name);
@@ -161,9 +161,9 @@ Product* find_or_create_product(const char *pid, const char *name) {
     new_prod->next = curr;
 
     if (prev == NULL) {
-        product_list_head = new_prod; /* ´¡¤J¦b³Ì«e­± */
+        product_list_head = new_prod; /* æ’å…¥åœ¨æœ€å‰é¢ */
     } else {
-        prev->next = new_prod;        /* ´¡¤J¦b¤¤¶¡©Î§Àºİ */
+        prev->next = new_prod;        /* æ’å…¥åœ¨ä¸­é–“æˆ–å°¾ç«¯ */
     }
     return new_prod;
 }
@@ -177,11 +177,11 @@ void handle_import(const char *filename) {
     char line[256];
     int imported_batches = 0;
 
-    /* ³v¦æÅª¨ú */
+    /* é€è¡Œè®€å– */
     while (fgets(line, sizeof(line), fp)) {
-        /* ²¾°£´«¦æ²Å¸¹ (¬Û®e Windows \r\n »P Linux \n) */
+        /* ç§»é™¤æ›è¡Œç¬¦è™Ÿ (ç›¸å®¹ Windows \r\n èˆ‡ Linux \n) */
         line[strcspn(line, "\r\n")] = '\0';
-        /* ¨¾§b¡G²¤¹LªÅ¦æ */
+        /* é˜²å‘†ï¼šç•¥éç©ºè¡Œ */
         if (strlen(line) == 0) continue;
 
         char *hash = strstr(line, "###");
@@ -189,15 +189,15 @@ void handle_import(const char *filename) {
         char *amp = strstr(at ? at : "", "&&&");
 
         if (hash && at && amp) {
-            /* §â¤À¹j²Å¸¹ªº°_ÂI§ï¦¨ \0¡AÂÇ¦¹ºIÂ_¦r¦ê */
+            /* æŠŠåˆ†éš”ç¬¦è™Ÿçš„èµ·é»æ”¹æˆ \0ï¼Œè—‰æ­¤æˆªæ–·å­—ä¸² */
             *hash = '\0';
             *at = '\0';
             *amp = '\0';
 
-            char *pid = line;           /* ¶}ÀY¨ì²Ä¤@­Ó \0 ¬O ID */
-            char *name = hash + 3;      /* ### ¤§«á¬O Name */
-            char *qty_str = at + 3;     /* @@@ ¤§«á¬O Qty */
-            char *cost_str = amp + 3;   /* &&& ¤§«á¬O Cost */
+            char *pid = line;           /* é–‹é ­åˆ°ç¬¬ä¸€å€‹ \0 æ˜¯ ID */
+            char *name = hash + 3;      /* ### ä¹‹å¾Œæ˜¯ Name */
+            char *qty_str = at + 3;     /* @@@ ä¹‹å¾Œæ˜¯ Qty */
+            char *cost_str = amp + 3;   /* &&& ä¹‹å¾Œæ˜¯ Cost */
 
             int qty = atoi(qty_str);
             int cost = atoi(cost_str);
@@ -210,13 +210,13 @@ void handle_import(const char *filename) {
     }
     fclose(fp);
 
-    /* ¦¨¥\¶×¤J«á¦L¥Xµ²ªG[cite: 3] */
+    /* æˆåŠŸåŒ¯å…¥å¾Œå°å‡ºçµæœ */
     printf("OK IMPORT %d\n", imported_batches);
 }
 void handle_query(const char *pid) {
     Product *curr = product_list_head;
 
-    /* ´M§ä«ü©wªº²£«~ */
+    /* å°‹æ‰¾æŒ‡å®šçš„ç”¢å“ */
     while (curr != NULL) {
         if (strcmp(curr->id, pid) == 0) {
             break;
@@ -224,13 +224,13 @@ void handle_query(const char *pid) {
         curr = curr->next;
     }
 
-    /* §ä¤£¨ì²£«~ªº¿ù»~³B²z[cite: 4] */
+    /* æ‰¾ä¸åˆ°ç”¢å“çš„éŒ¯èª¤è™•ç† */
     if (curr == NULL) {
         printf("ERR NO_PRODUCT\n");
         return;
     }
 
-    /* ­pºâÁ`®w¦s¶q */
+    /* è¨ˆç®—ç¸½åº«å­˜é‡ */
     int total_stock = 0;
     Batch *b = curr->batch_head;
     while (b != NULL) {
@@ -238,14 +238,14 @@ void handle_query(const char *pid) {
         b = b->next;
     }
 
-    /* ¦L¥X²Ä¤@¦æ¸ê°T¡Gª`·N price=none ªº¯S®í±¡ªp[cite: 5] */
+    /* å°å‡ºç¬¬ä¸€è¡Œè³‡è¨Šï¼šæ³¨æ„ price=none çš„ç‰¹æ®Šæƒ…æ³ */
     if (curr->price == -1) {
         printf("QUERY %s %s price=none stock=%d\n", curr->id, curr->name, total_stock);
     } else {
         printf("QUERY %s %s price=%d stock=%d\n", curr->id, curr->name, curr->price, total_stock);
     }
 
-    /* ­Y¦³®w¦s¡A¨Ì§Ç¦L¥X¨C­Ó§å¦¸¡A«e¤è»İ¦³ 2 ­ÓªÅ¥Õ[cite: 4, 5] */
+    /* è‹¥æœ‰åº«å­˜ï¼Œä¾åºå°å‡ºæ¯å€‹æ‰¹æ¬¡ï¼Œå‰æ–¹éœ€æœ‰ 2 å€‹ç©ºç™½ */
     if (total_stock > 0) {
         b = curr->batch_head;
         while (b != NULL) {
@@ -257,17 +257,17 @@ void handle_query(const char *pid) {
 void handle_price(const char *pid, int price) {
     Product *curr = product_list_head;
 
-    /* ´M§ä«ü©wªº²£«~ */
+    /* å°‹æ‰¾æŒ‡å®šçš„ç”¢å“ */
     while (curr != NULL) {
         if (strcmp(curr->id, pid) == 0) {
-            curr->price = price; /* §ó·s»ù®æ[cite: 2] */
+            curr->price = price; /* æ›´æ–°åƒ¹æ ¼ */
             printf("OK PRICE %s %d\n", curr->id, curr->price);
             return;
         }
         curr = curr->next;
     }
 
-    /* §ä¤£¨ì¸Ó²£«~ªº¿ù»~³B²z[cite: 4] */
+    /* æ‰¾ä¸åˆ°è©²ç”¢å“çš„éŒ¯èª¤è™•ç† */
     printf("ERR NO_PRODUCT\n");
 }
 void handle_promo(const char *A, int N, const char *B, int P) {
@@ -277,40 +277,40 @@ void handle_promo(const char *A, int N, const char *B, int P) {
     strcpy(promo_B, B);
     promo_P = P;
 
-    /* ¦¨¥\³]©w«á¦L¥Xµ²ªG[cite: 2] */
+    /* æˆåŠŸè¨­å®šå¾Œå°å‡ºçµæœ */
     printf("OK PROMO\n");
 }
 void handle_report(void) {
     printf("REPORT\n");
     Product *curr = product_list_head;
 
-    /* ¨Ì§Ç¨«³X©Ò¦³²£«~¡]¦]¬°§Ú­Ì¤@¶}©l´N¬O«ö ID ¶¶§Ç´¡¤Jªº¡A©Ò¥Hª½±µ¨«³X§Y¥i¡^[cite: 5] */
+    /* ä¾åºèµ°è¨ªæ‰€æœ‰ç”¢å“ï¼ˆå› ç‚ºæˆ‘å€‘ä¸€é–‹å§‹å°±æ˜¯æŒ‰ ID é †åºæ’å…¥çš„ï¼Œæ‰€ä»¥ç›´æ¥èµ°è¨ªå³å¯) */
     while (curr != NULL) {
         int stock = 0;
         int value = 0;
         Batch *b = curr->batch_head;
 
-        /* ­pºâ¸Ó²£«~©Ò¦³³Ñ¾l§å¦¸ªº®w¦s»PÁ`­È[cite: 5] */
+        /* è¨ˆç®—è©²ç”¢å“æ‰€æœ‰å‰©é¤˜æ‰¹æ¬¡çš„åº«å­˜èˆ‡ç¸½å€¼ */
         while (b != NULL) {
             stock += b->qty;
             value += (b->qty * b->unit_cost);
             b = b->next;
         }
 
-        /* ¥u¦L¥X®w¦s¤j©ó 0 ªº²£«~[cite: 5] */
+        /* åªå°å‡ºåº«å­˜å¤§æ–¼ 0 çš„ç”¢å“ */
         if (stock > 0) {
             printf("  %s stock=%d value=%d\n", curr->id, stock, value);
         }
         curr = curr->next;
     }
-    /* ­pºâ¨Ã¦L¥X²Ö¿n°]°È¼Æ¾Ú[cite: 5] */
+    /* è¨ˆç®—ä¸¦å°å‡ºç´¯ç©è²¡å‹™æ•¸æ“š */
     int profit = total_revenue - total_cogs - total_gift_cost;
     printf("REVENUE %d\n", total_revenue);
     printf("COGS %d\n", total_cogs);
     printf("GIFTCOST %d\n", total_gift_cost);
     printf("PROFIT %d\n", profit);
 }
-/* »²§U¨ç¦¡ 1¡GÃö³¬ÁÊª«¨®¨ÃÄÀ©ñ©Ò¦³ CartItem °O¾ĞÅé */
+/* è¼”åŠ©å‡½å¼ 1ï¼šé—œé–‰è³¼ç‰©è»Šä¸¦é‡‹æ”¾æ‰€æœ‰ CartItem è¨˜æ†¶é«” */
 void close_cart(Cart *cart) {
     CartItem *curr = cart->item_head;
     while (curr != NULL) {
@@ -322,7 +322,7 @@ void close_cart(Cart *cart) {
     cart->in_use = 0;
 }
 
-/* »²§U¨ç¦¡ 2¡G­pºâ¬Y²£«~¥Ø«eªºÁ`®w¦s */
+/* è¼”åŠ©å‡½å¼ 2ï¼šè¨ˆç®—æŸç”¢å“ç›®å‰çš„ç¸½åº«å­˜ */
 int get_product_stock(const Product *p) {
     int total = 0;
     for (const Batch *b = p->batch_head; b != NULL; b = b->next) {
@@ -331,7 +331,7 @@ int get_product_stock(const Product *p) {
     return total;
 }
 
-/* »²§U¨ç¦¡ 3¡G¨Ì FIFO ¦©°£®w¦s¡B¥ß¨èÄÀ©ñ¥Î§¹ªº§å¦¸¡A¨Ã¦^¶ÇÁ`¦¨¥» */
+/* è¼”åŠ©å‡½å¼ 3ï¼šä¾ FIFO æ‰£é™¤åº«å­˜ã€ç«‹åˆ»é‡‹æ”¾ç”¨å®Œçš„æ‰¹æ¬¡ï¼Œä¸¦å›å‚³ç¸½æˆæœ¬ */
 int consume_stock_fifo(Product *p, int qty_needed) {
     int cost = 0;
     while (qty_needed > 0 && p->batch_head != NULL) {
@@ -342,7 +342,7 @@ int consume_stock_fifo(Product *p, int qty_needed) {
         b->qty -= take;
         qty_needed -= take;
 
-        /* §å¦¸¥Î§¹¥ß¨è²¾°£¨Ã free (°Ñ¦Ò Appendix B¡Aª`·N tail Âk NULL) */
+        /* æ‰¹æ¬¡ç”¨å®Œç«‹åˆ»ç§»é™¤ä¸¦ free (åƒè€ƒ Appendix Bï¼Œæ³¨æ„ tail æ­¸ NULL) */
         if (b->qty == 0) {
             p->batch_head = b->next;
             if (p->batch_head == NULL) {
@@ -353,7 +353,7 @@ int consume_stock_fifo(Product *p, int qty_needed) {
     }
     return cost;
 }
-/* »²§U¨ç¦¡ 4¡G¦bÁÊª«¨®¤¤´M§ä¯S©w°Ó«~ */
+/* è¼”åŠ©å‡½å¼ 4ï¼šåœ¨è³¼ç‰©è»Šä¸­å°‹æ‰¾ç‰¹å®šå•†å“ */
 CartItem* find_cart_item(Cart *cart, const char *pid) {
     for (CartItem *it = cart->item_head; it != NULL; it = it->next) {
         if (strcmp(it->pid, pid) == 0) return it;
@@ -362,7 +362,7 @@ CartItem* find_cart_item(Cart *cart, const char *pid) {
 }
 
 void handle_checkout(const char *cid) {
-    /* ´M§äÁÊª«¨® */
+    /* å°‹æ‰¾è³¼ç‰©è»Š */
     Cart *cart = NULL;
     for (int i = 0; i < 10; i++) {
         if (open_carts[i].in_use == 1 && strcmp(open_carts[i].cid, cid) == 0) {
@@ -375,14 +375,14 @@ void handle_checkout(const char *cid) {
         return;
     }
 
-    /* ¨BÆJ 1¡G¨Ì²£«~ ID ¶¶§ÇÀË¬d»ù®æ»P®w¦s */
+    /* æ­¥é©Ÿ 1ï¼šä¾ç”¢å“ ID é †åºæª¢æŸ¥åƒ¹æ ¼èˆ‡åº«å­˜ */
     for (Product *p = product_list_head; p != NULL; p = p->next) {
         CartItem *it = find_cart_item(cart, p->id);
         if (it == NULL) continue;
 
         if (p->price == -1) {
             printf("ERR NO_PRICE\n");
-            close_cart(cart); /* ¥¢±Ñ¤]­nÃö³¬ÁÊª«¨® */
+            close_cart(cart); /* å¤±æ•—ä¹Ÿè¦é—œé–‰è³¼ç‰©è»Š */
             return;
         }
         if (get_product_stock(p) < it->qty) {
@@ -392,7 +392,7 @@ void handle_checkout(const char *cid) {
         }
     }
 
-    /* §PÂ_«P¾P±ø¥ó¬O§_¹F¦¨ (A ²£«~¼Æ¶q >= N) */
+    /* åˆ¤æ–·ä¿ƒéŠ·æ¢ä»¶æ˜¯å¦é”æˆ (A ç”¢å“æ•¸é‡ >= N) */
     int promo_active = 0;
     if (has_promo) {
         CartItem *item_A = find_cart_item(cart, promo_A);
@@ -401,7 +401,7 @@ void handle_checkout(const char *cid) {
         }
     }
 
-    /* ¨BÆJ 2 & 3¡G¦L¥X¦¬¾Ú¡B­pºâª÷ÃB¨Ã¨Ì FIFO ¦©°£®w¦s */
+    /* æ­¥é©Ÿ 2 & 3ï¼šå°å‡ºæ”¶æ“šã€è¨ˆç®—é‡‘é¡ä¸¦ä¾ FIFO æ‰£é™¤åº«å­˜ */
     printf("RECEIPT %s\n", cid);
     int total = 0;
     int cost = 0;
@@ -427,7 +427,7 @@ void handle_checkout(const char *cid) {
     printf("TOTAL %d\n", total);
     printf("COST %d\n", cost);
 
-    /* ¨BÆJ 4¡G­pºâ¨Ãµo©ñº¡¤dÃØ«~ */
+    /* æ­¥é©Ÿ 4ï¼šè¨ˆç®—ä¸¦ç™¼æ”¾æ»¿åƒè´ˆå“ */
     int target_gifts = total / 1000;
     int gifts_given = 0;
     int gift_cost = 0;
@@ -437,18 +437,18 @@ void handle_checkout(const char *cid) {
         int min_diff = 0;
 
         for (Product *p = product_list_head; p != NULL; p = p->next) {
-            /* ¥²¶·¦³©w»ù¥B¦³®w¦s */
+            /* å¿…é ˆæœ‰å®šåƒ¹ä¸”æœ‰åº«å­˜ */
             if (p->price == -1 || p->batch_head == NULL) continue;
 
             int diff = p->price - p->batch_head->unit_cost;
-            /* ÄY®æ¤p©ó (<) ·|¦b¥­¤â®É¦Û°Ê«O¯d ID ¸û¤pªº²£«~ */
+            /* åš´æ ¼å°æ–¼ (<) æœƒåœ¨å¹³æ‰‹æ™‚è‡ªå‹•ä¿ç•™ ID è¼ƒå°çš„ç”¢å“ */
             if (best_gift == NULL || diff < min_diff) {
                 best_gift = p;
                 min_diff = diff;
             }
         }
 
-        if (best_gift == NULL) break; /* ¨SªF¦è¥i°e´N´£¦­µ²§ô */
+        if (best_gift == NULL) break; /* æ²’æ±è¥¿å¯é€å°±ææ—©çµæŸ */
 
         int unit_cost = consume_stock_fifo(best_gift, 1);
         gift_cost += unit_cost;
@@ -463,7 +463,7 @@ void handle_checkout(const char *cid) {
         printf("GIFT_SHORT %d\n", target_gifts - gifts_given);
     }
 
-    /* ¨BÆJ 5¡G§ó·s¥ş°ì°]°È²Î­p¡B¦L¥X§Q¼í¨ÃÃö³¬ÁÊª«¨® */
+    /* æ­¥é©Ÿ 5ï¼šæ›´æ–°å…¨åŸŸè²¡å‹™çµ±è¨ˆã€å°å‡ºåˆ©æ½¤ä¸¦é—œé–‰è³¼ç‰©è»Š */
     int profit = total - cost - gift_cost;
     total_revenue += total;
     total_cogs += cost;
@@ -473,14 +473,14 @@ void handle_checkout(const char *cid) {
     close_cart(cart);
 }
 void free_all_data(void) {
-    /* 1. Ãö³¬¨ÃÄÀ©ñ©Ò¦³ÁÊª«¨® */
+    /* 1. é—œé–‰ä¸¦é‡‹æ”¾æ‰€æœ‰è³¼ç‰©è»Š */
     for (int i = 0; i < 10; i++) {
         if (open_carts[i].in_use) {
             close_cart(&open_carts[i]);
         }
     }
 
-    /* 2. ÄÀ©ñ©Ò¦³²£«~»P¨ä©³¤Uªº§å¦¸ (¥ıÄÀ©ñ¤º¼h Batch¡A¦AÄÀ©ñ¥~¼h Product) */
+    /* 2. é‡‹æ”¾æ‰€æœ‰ç”¢å“èˆ‡å…¶åº•ä¸‹çš„æ‰¹æ¬¡ (å…ˆé‡‹æ”¾å…§å±¤ Batchï¼Œå†é‡‹æ”¾å¤–å±¤ Product) */
     Product *p = product_list_head;
     while (p != NULL) {
         Product *next_p = p->next;
@@ -494,7 +494,7 @@ void free_all_data(void) {
         p = next_p;
     }
 
-    /* 3. ­«¸m©Ò¦³¥ş°ìÅÜ¼Æ */
+    /* 3. é‡ç½®æ‰€æœ‰å…¨åŸŸè®Šæ•¸ */
     init_system();
 }
 void handle_save(const char *filename) {
@@ -504,7 +504,7 @@ void handle_save(const char *filename) {
         return;
     }
 
-    /* ­pºâ²£«~Á`¼Æ»P³Ñ¾l§å¦¸Á`¼Æ */
+    /* è¨ˆç®—ç”¢å“ç¸½æ•¸èˆ‡å‰©é¤˜æ‰¹æ¬¡ç¸½æ•¸ */
     int product_count = 0;
     int batch_count = 0;
     for (Product *p = product_list_head; p != NULL; p = p->next) {
@@ -517,7 +517,7 @@ void handle_save(const char *filename) {
     /* 1. NEXT_BATCH */
     fprintf(fp, "NEXT_BATCH %d\n", next_batch_id);
 
-    /* 2. PRODUCTS (¤w«ö ID ±Æ§Ç) */
+    /* 2. PRODUCTS (å·²æŒ‰ ID æ’åº) */
     fprintf(fp, "PRODUCTS %d\n", product_count);
     for (Product *p = product_list_head; p != NULL; p = p->next) {
         fprintf(fp, "%s %d\n", p->id, p->price);
@@ -533,7 +533,7 @@ void handle_save(const char *filename) {
     /* 4. TOTALS */
     fprintf(fp, "TOTALS %d %d %d\n", total_revenue, total_cogs, total_gift_cost);
 
-    /* 5. BATCHES (¤w«ö ID »P FIFO ±Æ§Ç) */
+    /* 5. BATCHES (å·²æŒ‰ ID èˆ‡ FIFO æ’åº) */
     fprintf(fp, "BATCHES %d\n", batch_count);
     for (Product *p = product_list_head; p != NULL; p = p->next) {
         for (Batch *b = p->batch_head; b != NULL; b = b->next) {
@@ -546,7 +546,7 @@ void handle_save(const char *filename) {
     fclose(fp);
     printf("OK SAVE\n");
 }
-/* ¤º³¡»²§U¨ç¦¡¡G¸ü¤J«ü©w batch_id ªº§å¦¸ (¤£»¼¼W next_batch_id) */
+/* å…§éƒ¨è¼”åŠ©å‡½å¼ï¼šè¼‰å…¥æŒ‡å®š batch_id çš„æ‰¹æ¬¡ (ä¸éå¢ next_batch_id) */
 void load_batch_to_product(Product *prod, int batch_id, int qty, int cost) {
     Batch *new_batch = (Batch *)malloc(sizeof(Batch));
     new_batch->batch_id = batch_id;
@@ -563,25 +563,25 @@ void load_batch_to_product(Product *prod, int batch_id, int qty, int cost) {
 }
 
 void handle_load(const char *filename) {
-    /* ¥ı½T»{ÀÉ®×¥´±o¶}¡A¥´¤£¶}´N¤£°Ê­ì¥»ªº¸ê®Æ */
+    /* å…ˆç¢ºèªæª”æ¡ˆæ‰“å¾—é–‹ï¼Œæ‰“ä¸é–‹å°±ä¸å‹•åŸæœ¬çš„è³‡æ–™ */
     FILE *fp = fopen(filename, "r");
     if (fp == NULL) {
         printf("ERR FILE_OPEN\n");
         return;
     }
 
-    /* ½T©w¶}ÀÉ¦¨¥\¡A²MªÅ¥Ø«e©Ò¦³¸ê®Æ¨ÃÃö³¬ÁÊª«¨® */
+    /* ç¢ºå®šé–‹æª”æˆåŠŸï¼Œæ¸…ç©ºç›®å‰æ‰€æœ‰è³‡æ–™ä¸¦é—œé–‰è³¼ç‰©è»Š */
     free_all_data();
 
     char line[256];
     int count = 0;
 
-    /* 1. Åª¨ú NEXT_BATCH */
+    /* 1. è®€å– NEXT_BATCH */
     if (fgets(line, sizeof(line), fp)) {
         sscanf(line, "NEXT_BATCH %d", &next_batch_id);
     }
 
-    /* 2. Åª¨ú PRODUCTS */
+    /* 2. è®€å– PRODUCTS */
     if (fgets(line, sizeof(line), fp)) {
         sscanf(line, "PRODUCTS %d", &count);
         for (int i = 0; i < count; i++) {
@@ -590,7 +590,7 @@ void handle_load(const char *filename) {
             fgets(line, sizeof(line), fp);
             sscanf(line, "%s %d", pid, &price);
 
-            /* Åª¨ú§¹¾ã²£«~¦WºÙ¨Ã¥h±¼µ²§À´«¦æ */
+            /* è®€å–å®Œæ•´ç”¢å“åç¨±ä¸¦å»æ‰çµå°¾æ›è¡Œ */
             fgets(line, sizeof(line), fp);
             line[strcspn(line, "\r\n")] = '\0';
 
@@ -599,7 +599,7 @@ void handle_load(const char *filename) {
         }
     }
 
-    /* 3. Åª¨ú PROMO */
+    /* 3. è®€å– PROMO */
     if (fgets(line, sizeof(line), fp)) {
         sscanf(line, "PROMO %d", &has_promo);
         if (has_promo) {
@@ -608,12 +608,12 @@ void handle_load(const char *filename) {
         }
     }
 
-    /* 4. Åª¨ú TOTALS */
+    /* 4. è®€å– TOTALS */
     if (fgets(line, sizeof(line), fp)) {
         sscanf(line, "TOTALS %d %d %d", &total_revenue, &total_cogs, &total_gift_cost);
     }
 
-    /* 5. Åª¨ú BATCHES */
+    /* 5. è®€å– BATCHES */
     if (fgets(line, sizeof(line), fp)) {
         sscanf(line, "BATCHES %d", &count);
         for (int i = 0; i < count; i++) {
@@ -622,7 +622,7 @@ void handle_load(const char *filename) {
             fgets(line, sizeof(line), fp);
             sscanf(line, "%s %d %d %d", pid, &bid, &qty, &cost);
 
-            /* §ä¨ì¹ïÀ³²£«~¨Ã±¾¤W§å¦¸ */
+            /* æ‰¾åˆ°å°æ‡‰ç”¢å“ä¸¦æ›ä¸Šæ‰¹æ¬¡ */
             for (Product *p = product_list_head; p != NULL; p = p->next) {
                 if (strcmp(p->id, pid) == 0) {
                     load_batch_to_product(p, bid, qty, cost);
@@ -635,4 +635,3 @@ void handle_load(const char *filename) {
     fclose(fp);
     printf("OK LOAD\n");
 }
-
