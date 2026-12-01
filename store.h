@@ -10,8 +10,8 @@ typedef struct Batch {
 
 /* 產品 (Product) 節點 */
 typedef struct Product {
-    char id[16];         
-    char name[32];       
+    char id[16];
+    char name[32];
     int price;           /* 產品售價 (-1 代表尚未定價) */
 
     Batch *batch_head;   /* 指向該產品的最舊批次 (FIFO 扣除用) */
