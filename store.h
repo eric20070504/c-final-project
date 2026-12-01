@@ -1,62 +1,56 @@
 #ifndef STORE_H
 #define STORE_H
-/* §å¦¸ (Batch) ¸`ÂI¡G¥²¶·²Å¦X FIFO (¥ı¶i¥ı¥X) */
+/* æ‰¹æ¬¡ (Batch) ç¯€é»ï¼šå¿…é ˆç¬¦åˆ FIFO (å…ˆé€²å…ˆå‡º) */
 typedef struct Batch {
-    int batch_id;        /* ¥ş°ì§å¦¸ ID */
-    int qty;             /* ¸Ó§å¦¸ªº³Ñ¾l¼Æ¶q */
-    int unit_cost;       /* ¸Ó§å¦¸ªº³æ¦ì¦¨¥» */
-    struct Batch *next;  /* «ü¦V¤U¤@­Ó¸û·sªº§å¦¸ */
+    int batch_id;        /* å…¨åŸŸæ‰¹æ¬¡ ID */
+    int qty;             /* è©²æ‰¹æ¬¡çš„å‰©é¤˜æ•¸é‡ */
+    int unit_cost;       /* è©²æ‰¹æ¬¡çš„å–®ä½æˆæœ¬ */
+    struct Batch *next;  /* æŒ‡å‘ä¸‹ä¸€å€‹è¼ƒæ–°çš„æ‰¹æ¬¡ */
 } Batch;
 
-/* ²£«~ (Product) ¸`ÂI */
+/* ç”¢å“ (Product) ç¯€é» */
 typedef struct Product {
-    char id[16];         /* ²£«~ ID (15¦r¤¸ + '\0')[cite: 1] */
-    char name[32];       /* ²£«~¦WºÙ (31¦r¤¸ + '\0')[cite: 1] */
-    int price;           /* ²£«~°â»ù (-1 ¥Nªí©|¥¼©w»ù) */
+    char id[16];         
+    char name[32];       
+    int price;           /* ç”¢å“å”®åƒ¹ (-1 ä»£è¡¨å°šæœªå®šåƒ¹) */
 
-    Batch *batch_head;   /* «ü¦V¸Ó²£«~ªº³ÌÂÂ§å¦¸ (FIFO ¦©°£¥Î) */
-    Batch *batch_tail;   /* «ü¦V¸Ó²£«~ªº³Ì·s§å¦¸ (¤è«K±q§À¤Ú·s¼W) */
+    Batch *batch_head;   /* æŒ‡å‘è©²ç”¢å“çš„æœ€èˆŠæ‰¹æ¬¡ (FIFO æ‰£é™¤ç”¨) */
+    Batch *batch_tail;   /* æŒ‡å‘è©²ç”¢å“çš„æœ€æ–°æ‰¹æ¬¡ (æ–¹ä¾¿å¾å°¾å·´æ–°å¢) */
 
-    struct Product *next;/* «ü¦V¤U¤@­Ó²£«~ */
+    struct Product *next;/* æŒ‡å‘ä¸‹ä¸€å€‹ç”¢å“ */
 } Product;
 
-/* ÁÊª«¨®¤ºªº°Ó«~¸`ÂI (¨Ï¥Î Linked List ¥H«KµL­­¨î·s¼W) */
+/* è³¼ç‰©è»Šå…§çš„å•†å“ç¯€é»*/
 typedef struct CartItem {
     char pid[16];
-    int qty;                 /* ¦bÁÊª«¨®¤ºªºÁ`¼Æ¶q */
-    struct CartItem *next;   /* «ü¦V¤U¤@­ÓÁÊª«¨®°Ó«~ */
+    int qty;                 /* åœ¨è³¼ç‰©è»Šå…§çš„ç¸½æ•¸é‡ */
+    struct CartItem *next;   /* æŒ‡å‘ä¸‹ä¸€å€‹è³¼ç‰©è»Šå•†å“ */
 } CartItem;
 
-/* ÁÊª«¨®¥»Åé (§Ú­Ì±N¥Î°}¦C¨ÓÀx¦s³Ì¦h 10 ­Ó) */
+/* è³¼ç‰©è»Šæœ¬é«” (æˆ‘å€‘å°‡ç”¨é™£åˆ—ä¾†å„²å­˜æœ€å¤š 10 å€‹) */
 typedef struct Cart {
-    int in_use;              /* 0 ¥NªíªÅ¶¢¡A1 ¥Nªí¨Ï¥Î¤¤ */
-    char cid[16];            /* ÁÊª«¨® ID */
-    CartItem *item_head;     /* ÁÊª«¨®¤ºªº°Ó«~¦ê¦C¶}ÀY */
+    int in_use;              /* 0 ä»£è¡¨ç©ºé–’ï¼Œ1 ä»£è¡¨ä½¿ç”¨ä¸­ */
+    char cid[16];            /* è³¼ç‰©è»Š ID */
+    CartItem *item_head;     /* è³¼ç‰©è»Šå…§çš„å•†å“ä¸²åˆ—é–‹é ­ */
 } Cart;
 
-/* ¦b extern ¥ş°ìÅÜ¼Æ°Ï¥[¤J */
-extern Cart open_carts[10];  /* ³Ì¦h 10 ­Ó¶}±ÒªºÁÊª«¨®[cite: 2] */
-
-/* ¨t²Î¥ş°ìÅÜ¼Æ«Å§i (¨Ï¥Î extern Åı main.c ¤]¯à¬İ¨£) */
-extern Product *product_list_head; /* ²£«~¦ê¦Cªº¶}ÀY */
-extern int next_batch_id;          /* ¤U¤@­Ó­n¤À°tªº¥ş°ì§å¦¸ ID */
-/* «P¾P³W«h¥ş°ìÅÜ¼Æ«Å§i (extern Åı¨ä¥LÀÉ®×¤]¯àÅª¨ú) */
-extern int has_promo;      /* 0 ¥NªíµL«P¾P¡A1 ¥Nªí¦³«P¾P */
-extern char promo_A[16];   /* ±ø¥ó²£«~ A[cite: 2] */
-extern int promo_N;        /* ±ø¥ó¼Æ¶q N[cite: 2] */
-extern char promo_B[16];   /* §é¦©²£«~ B[cite: 2] */
-extern int promo_P;        /* §é¦©¦Ê¤À¤ñ P[cite: 2] */
-/* °]°È²Î­p¥ş°ìÅÜ¼Æ */
+/* ç³»çµ±å…¨åŸŸè®Šæ•¸å®£å‘Š */
+extern Cart open_carts[10];  /* æœ€å¤š 10 å€‹é–‹å•Ÿçš„è³¼ç‰©è»Š*/
+extern Product *product_list_head; /* ç”¢å“ä¸²åˆ—çš„é–‹é ­ */
+extern int next_batch_id;          /* ä¸‹ä¸€å€‹è¦åˆ†é…çš„å…¨åŸŸæ‰¹æ¬¡ ID */
+/* ä¿ƒéŠ·è¦å‰‡å…¨åŸŸè®Šæ•¸å®£å‘Š */
+extern int has_promo;      /* 0 ä»£è¡¨ç„¡ä¿ƒéŠ·ï¼Œ1 ä»£è¡¨æœ‰ä¿ƒéŠ· */
+extern char promo_A[16];   /* æ¢ä»¶ç”¢å“ A */
+extern int promo_N;        /* æ¢ä»¶æ•¸é‡ N */
+extern char promo_B[16];   /* æŠ˜æ‰£ç”¢å“ B */
+extern int promo_P;        /* æŠ˜æ‰£ç™¾åˆ†æ¯” P */
+/* è²¡å‹™çµ±è¨ˆå…¨åŸŸè®Šæ•¸ */
 extern int total_revenue;
 extern int total_cogs;
 extern int total_gift_cost;
 
-/* ¨ç¦¡«Å§i */
-void init_system();                /* ªì©l¤Æ¨t²Îª¬ºA */
-
-// ¥¼¨Ó§Ú­ÌÁÙ·|¦b³o¸Ì¥[¤J import_stock, set_price µ¥¨ç¦¡
-
-/* ¦b store.h ªº #endif ¤§«e¥[¤J */
+/* å‡½å¼å®£å‘Š */
+void init_system();
 void handle_import(const char *filename);
 void handle_query(const char *pid);
 void handle_price(const char *pid, int price);
